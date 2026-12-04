@@ -18,4 +18,4 @@ As mentioned the default backend stores state as a local file on disk. It is sui
 
 ### Kubernetes Backend
 
-The [Kubernetes backend](https://developer.hashicorp.com/terraform/language/settings/backends/kubernetes) stores state in a Kubernetes secret and supports state locking using a Lease resource. It allows for secure and collaborative state management in Kubernetes environments. You find a sample technical setup in the directory [k8sasbackend](./k8sasbackend/README.md)
+The [Kubernetes backend](https://developer.hashicorp.com/terraform/language/settings/backends/kubernetes) stores state in Kubernetes Secrets and supports state locking using a Lease resource. State can contain credentials, and Kubernetes Secrets are not encrypted at rest by default. Anyone with read access to the state Secrets can recover those credentials, even when encryption at rest is enabled. Secure use requires verified cluster encryption and least-privilege access controls. Before using the [sample setup](./k8sasbackend/README.md), review its [state security and production prerequisites](./k8sasbackend/README.md#state-security-and-production-prerequisites).
