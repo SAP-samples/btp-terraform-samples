@@ -9,6 +9,7 @@ output "ai_core_service_instance_name" {
 }
 
 output "ai_core_envs" {
+  sensitive   = true
   value       = <<-EOT
   AICORE_AUTH_URL=${jsondecode(btp_subaccount_service_binding.ai_core_binding.credentials)["url"]}
   AICORE_CLIENT_ID=${jsondecode(btp_subaccount_service_binding.ai_core_binding.credentials)["clientid"]}

@@ -35,7 +35,29 @@ module "kyma_runtime" {
 | Name           | Description                       |
 |----------------|-----------------------------------|
 | dashboard_url  | The URL of the Kyma dashboard.    |
-| kubeconfig     | The filename of the kubeconfig.   |
+
+## Accessing the cluster
+
+After applying the configuration, download the kubeconfig from the Kyma environment in the SAP BTP cockpit. This module does not download or output kubeconfig contents.
+
+Before downloading, prepare a directory outside the repository that only your user can access. On Linux/macOS, for example:
+
+```sh
+mkdir -p "$HOME/.kube/kyma-sample"
+chmod 700 "$HOME/.kube/kyma-sample"
+```
+
+Save the download directly as `$HOME/.kube/kyma-sample/config.kubeconfig`, then run `chmod 600 "$HOME/.kube/kyma-sample/config.kubeconfig"`. On Windows, use equivalent directory and file ACLs restricted to your user. Use the file with `kubectl` or your local tools and follow its login flow if it uses OIDC/kubelogin.
+
+Keep the file out of shared artifacts and backups. This repository ignores `*.kubeconfig`, but module consumers need equivalent rules in their own repositories; Git ignore rules do not protect already tracked files or artifact uploads. When finished, delete the downloaded file and any copies after tools no longer need them. `terraform destroy` does not remove manually downloaded files.
+
+### Terraform state and credentials
+
+Earlier versions fetched the kubeconfig with `data.http.kubeconfig` and wrote it with `local_sensitive_file.kubeconfig`. Both `response_body` and the file resource's `content` were persisted in Terraform state. Marking a value sensitive hides it in normal CLI output; it does not encrypt or omit it from state. Using a provider download function as the file's content has the same persistence problem. The optional download example has therefore been removed.
+
+This is a sample, but real credentials used with it still need protection. A state reader could use any valid embedded token or client private key with the permissions it grants. Cluster takeover is possible if that credential grants cluster-admin access; a kubeconfig that only configures interactive OIDC login does not by itself grant those permissions. The configuration alone does not establish which credentials or permissions a particular download contains.
+
+If you used the earlier download flow, review the Terraform plan before applying this version: the old local file resource is removed and its managed file may be deleted. Download a fresh kubeconfig afterward. Removing the configuration does not erase historical state versions, backups, or saved plans. Restrict access to those artifacts, remove retained copies according to your retention policy, and revoke or rotate any embedded credentials that may have been exposed. Protect state with access controls and encryption at rest; the BTP environment resource still stores metadata such as labels and URLs.
 
 ## OIDC Object
 

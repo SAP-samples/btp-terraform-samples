@@ -81,7 +81,7 @@ resource "cloudfoundry_org_role" "auditor_role" {
 resource "cloudfoundry_org_role" "billing_role" {
   for_each = var.cf_org_billing_managers
   username = each.value
-  type     = "organization_auditor"
+  type     = "organization_billing_manager"
   org      = btp_subaccount_environment_instance.cf.platform_id
 }
 

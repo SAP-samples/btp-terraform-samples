@@ -57,9 +57,11 @@ data "http" "kubeconfig" {
   url = jsondecode(btp_subaccount_environment_instance.kymaruntime.labels)["KubeconfigURL"]
 }
 
+# The mission uses this local file; its contents also remain in Terraform state.
 resource "local_sensitive_file" "kubeconfig" {
-  filename = ".{btp_subaccount.project.id}-$test-cluster.kubeconfig"
-  content  = data.http.kubeconfig.response_body
+  filename        = ".{btp_subaccount.project.id}-$test-cluster.kubeconfig"
+  content         = data.http.kubeconfig.response_body
+  file_permission = "0600"
 }
 ######################################################################
 # Add entitlement for BAS, Subscribe BAS and add roles

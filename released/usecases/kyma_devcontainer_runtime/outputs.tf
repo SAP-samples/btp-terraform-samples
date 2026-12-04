@@ -5,7 +5,3 @@ output "subaccount_id" {
 output "kyma_dashboard" {
   value = module.kyma_runtime.dashboard_url
 }
-
-output "kubeconfig" {
-  value = module.kyma_runtime.kubeconfig
-}

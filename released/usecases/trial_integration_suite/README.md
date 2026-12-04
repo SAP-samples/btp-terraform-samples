@@ -63,6 +63,24 @@ After the manual activation of the capabilities, we want to create the OAuth cli
 
 Due to a setting of the services in the Cloud Foundry space, the service binding data cannot be fetched from the platform. To get the relevant data the user must navigate to the cockpit namely the Cloud Foundry space and fetch the data from the service bindings in the UI.
 
+### OAuth security and credential lifecycle
+
+This is a trial provisioning sample. Both clients use `client_credentials` and issue access tokens valid for 3600 seconds (one hour). The integration-flow client has `ESBMessaging.send`; the API client demonstrates the broad `AccessAllAccessPoliciesArtifacts` role. Before reusing this configuration, select roles and access policies for the API operations and integration flows your consumers actually need. The sample does not define those consumers, so it cannot select their least-privilege permissions.
+
+A stolen access token can be used until it expires. A stolen client secret can be used to obtain new tokens while the credential remains valid; shortening token validity does not rotate or expire the secret. Restrict access to service keys in the Cloud Foundry space and delete the sample clients when the exercise is complete.
+
+With the configured Cloud Foundry provider 1.3.x, the service credential binding resource does not expose generated credentials, and the credential-reading data sources in this sample are commented out. Thus, this configuration does not explicitly read client secrets into Terraform state. Still protect state, saved plans and backups with restricted access and encryption, especially if you extend the sample to read credentials. Marking a value `sensitive` only redacts its display; it does not keep it out of state.
+
+Rotation is manual in this sample. To recreate both trial clients and their dependent service keys, run the following from `04_setup_oauth_clients` and review the replacement plan:
+
+```sh
+terraform apply \
+  -replace='cloudfoundry_service_instance.integration_flow' \
+  -replace='cloudfoundry_service_instance.it_api'
+```
+
+This interrupts consumers. Retrieve the new credentials from the cockpit and update any consumers. Verify that the old credentials can no longer obtain tokens; previously issued tokens may remain usable until expiry. For production, use a managed rotation process: provision replacement clients with the required permissions, distribute their credentials securely, switch consumers, then retire the old clients. Merely rerunning `terraform apply` does not rotate credentials.
+
 ## Variables
 
 Each step requires some variables to be set as defined in the `variables.tf` file. To give you an idea about the content of the variables we provide a `terraform.tfvars.sample` file in each step.

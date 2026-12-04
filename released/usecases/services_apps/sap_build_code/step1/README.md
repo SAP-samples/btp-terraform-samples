@@ -12,6 +12,16 @@ The setup comprises the following resources that are split into `step1` and `ste
 - Entitlement of all services and app subscrptions
 - Role collection assignments to users
 
+## Credentials and Terraform state
+
+This sample creates a CI/CD service binding and copies its UAA client secret into the `cicd-backend` destination. The BTP provider marks both the binding's `credentials` and the destination service instance's `parameters` as sensitive. Terraform preserves that marking through `jsondecode` and `jsonencode`, redacting normal plan/apply output, but stores the secret in both resources in state. Anyone who can read the state can recover the client credentials; their usable permissions depend on the client's OAuth grants and scopes.
+
+Even for a sample, treat state and saved plans as secrets. Use an encrypted remote backend with access restricted to trusted operators and automation. Protect local state, backups, and historical state versions too; do not commit or share them or JSON plan/state exports. Encryption at rest does not prevent an authorized state reader from retrieving credentials. If state has been exposed, rotate or revoke the CI/CD service key and update the destination; changing Terraform's sensitive marking does not invalidate leaked credentials.
+
+The provider version used here offers no write-only parameters or ephemeral binding alternative for this flow. Adding `sensitive()` would not keep the secret out of state. If your environment requires credentials never to enter Terraform state, create the service key and configure the authenticated destination outside Terraform, and remove their credential handling from this configuration.
+
+See [Terraform's sensitive data guidance](https://developer.hashicorp.com/terraform/language/manage-sensitive-data) for the distinction between redaction and omission from state.
+
 ## Deploying the resources
 
 To deploy the resources you must:

@@ -63,16 +63,4 @@ resource "btp_subaccount_environment_instance" "kymaruntime" {
   }
 }
 
-/*
-//This block shows an option how to doenload the Kubeconfig for the Kyma environment instance
-//And stores it in your local file system
-
-locals {
-  kyma_kubeconfig_url = provider::btp::extract_kyma_kubeconfig_url(btp_subaccount_environment_instance.kymaruntime.labels)
-}
-
-resource "local_sensitive_file" "kubeconfig" {
-  filename = ".${var.subaccount_id}-${var.name}.kubeconfig"
-  content  = provider::btp::download_kyma_kubeconfig(local.kyma_kubeconfig_url)
-}
-*/
+# Download kubeconfig outside Terraform to keep its contents out of state; see README.md.

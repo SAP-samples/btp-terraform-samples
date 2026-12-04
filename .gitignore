@@ -8,6 +8,9 @@ secret.auto.tfvars
 terraform.tfvars
 *.out
 
+# Local Kubernetes credentials
+*.kubeconfig
+
 
 # Any kind of invironment variables
 *.env

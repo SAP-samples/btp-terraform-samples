@@ -24,17 +24,3 @@ module "kyma_runtime" {
 
   depends_on = [btp_subaccount_entitlement.kyma_trial]
 }
-
-data "btp_whoami" "me" {}
-
-resource "null_resource" "devpod" {
-  provisioner "local-exec" {
-    when    = create
-    command = "devpod provider add kubernetes --name sap-btp --option KUBERNETES_NAMESPACE= --option KUBERNETES_CONFIG=${abspath(path.root)}/${module.kyma_runtime.kubeconfig}"
-  }
-
-  provisioner "local-exec" {
-    when    = destroy
-    command = "devpod provider delete sap-btp"
-  }
-}
