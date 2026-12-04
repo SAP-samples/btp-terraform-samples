@@ -35,8 +35,3 @@ module "hana_cloud_setup" {
   hana_system_password = var.hana_system_password
   admins               = var.admins
 }
-
-resource "local_file" "env_file" {
-  content  = join("\n", [module.ai_setup.ai_core_envs, module.hana_cloud_setup.hana_cloud_envs])
-  filename = ".env"
-}
