@@ -26,6 +26,17 @@ module "devcontainer_runtime" {
 }
 ```
 
+After `terraform apply`, download the kubeconfig from the Kyma environment in the SAP BTP cockpit and save it outside the repository. Register it with DevPod locally:
+
+```sh
+chmod 600 /absolute/path/to/kubeconfig
+devpod provider add kubernetes --name sap-btp --option KUBERNETES_NAMESPACE= --option KUBERNETES_CONFIG=/absolute/path/to/kubeconfig
+```
+
+Follow the kubeconfig's OIDC/kubelogin flow when prompted. Terraform provisions the runtime; kubeconfig download and DevPod registration are separate local steps so kubeconfig contents do not enter Terraform state. The former `kubeconfig` output is no longer available. See the Kyma module's [state and credential guidance](../../modules/environment/kyma/envinstance_kyma/README.md#terraform-state-and-credentials) if you used an earlier version.
+
+To clean up the local DevPod registration, run `devpod provider delete sap-btp`. Run `terraform destroy` separately to remove the provisioned runtime.
+
 ## Inputs
 
 | Name                  | Description                                                      | Type         | Default                   |
@@ -41,4 +52,3 @@ module "devcontainer_runtime" {
 |-----------------------|------------------------------------------------------------------|--------------|
 | subaccount_id         | The ID of the created subaccount.                                | string       |
 | kyma_dashboard        | The URL of the Kyma runtime dashboard.                           | string       |
-| kubeconfig            | The kubeconfig file for accessing the Kyma runtime cluster.      | string       |
