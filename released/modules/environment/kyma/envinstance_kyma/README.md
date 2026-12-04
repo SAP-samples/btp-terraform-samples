@@ -38,7 +38,18 @@ module "kyma_runtime" {
 
 ## Accessing the cluster
 
-After applying the configuration, download the kubeconfig from the Kyma environment in the SAP BTP cockpit. Store it outside the repository, restrict access to the file (for example, `chmod 600 /absolute/path/to/kubeconfig`), and use it with `kubectl` or your local tools. Follow the kubeconfig's login flow if it uses OIDC/kubelogin. This module does not download or output kubeconfig contents.
+After applying the configuration, download the kubeconfig from the Kyma environment in the SAP BTP cockpit. This module does not download or output kubeconfig contents.
+
+Before downloading, prepare a directory outside the repository that only your user can access. On Linux/macOS, for example:
+
+```sh
+mkdir -p "$HOME/.kube/kyma-sample"
+chmod 700 "$HOME/.kube/kyma-sample"
+```
+
+Save the download directly as `$HOME/.kube/kyma-sample/config.kubeconfig`, then run `chmod 600 "$HOME/.kube/kyma-sample/config.kubeconfig"`. On Windows, use equivalent directory and file ACLs restricted to your user. Use the file with `kubectl` or your local tools and follow its login flow if it uses OIDC/kubelogin.
+
+Keep the file out of shared artifacts and backups. This repository ignores `*.kubeconfig`, but module consumers need equivalent rules in their own repositories; Git ignore rules do not protect already tracked files or artifact uploads. When finished, delete the downloaded file and any copies after tools no longer need them. `terraform destroy` does not remove manually downloaded files.
 
 ### Terraform state and credentials
 

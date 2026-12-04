@@ -79,3 +79,11 @@ Linux, macOS:
 10. **Optional**: You can remove the Terraform state file (`terraform.tfstate`) manually if needed.
 
 Please exercise caution when using this script, especially in production environments, and ensure you understand the resources that will be created or modified.
+
+## Accessing the Kyma cluster
+
+This mission downloads a kubeconfig into its working directory for use in subsequent steps. The generated `.kubeconfig` file has owner-only permissions (`0600` on Linux/macOS) and is ignored by this repository's Git rules. On Windows, restrict access using equivalent file and directory ACLs. Keep the working directory private and exclude the file from shared artifacts and backups. Follow the kubeconfig's OIDC/kubelogin flow when prompted.
+
+Both the HTTP response and the local file's content are also stored in Terraform state; `sensitive` does not encrypt them. Protect state, saved plans, and backups with access controls and encryption at rest. A kubeconfig containing a valid token or private key grants that credential's permissions; a kubeconfig that only configures interactive OIDC login does not grant cluster-admin access by itself.
+
+After completing the mission, `terraform destroy` removes the managed kubeconfig along with the provisioned resources. Delete any additional downloaded or copied kubeconfigs once no tools need them. If retaining the cluster, you can delete the local file when finished, but a later Terraform apply may recreate it. Git ignore rules do not protect already tracked files or copies in artifacts. Remove retained copies according to your retention policy and revoke or rotate any embedded credentials that may have been exposed; deleting a local file does not erase historical state, backups, or saved plans.
