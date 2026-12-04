@@ -117,6 +117,7 @@ data "cloudfoundry_service_plans" "it_api" {
 }
 
 resource "cloudfoundry_service_instance" "it_api" {
+  # Broad trial permissions; restrict the role to the required API operations before reuse.
   name         = "api-oauthclient"
   type         = "managed"
   space        = var.space_id
@@ -130,7 +131,7 @@ resource "cloudfoundry_service_instance" "it_api" {
         "client_credentials"
     ],
     "redirect-uris": [],
-    "token-validity": 43200
+    "token-validity": 3600
 }
 EOT
 }
