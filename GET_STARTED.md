@@ -5,6 +5,12 @@ To execute the samples in this repository, you need to have the Terraform CLI. Y
 
 Cloud Foundry samples use `cloudfoundry/cloudfoundry` with the `~> 1.19.0` constraint. Keep the sample's `.terraform.lock.hcl` when copying it: the lockfile records the selected provider versions and package checksums. Use `terraform init -lockfile=readonly` for a normal run. See the [Cloud Foundry migration guide](CLOUDFOUNDRY_MIGRATION.md) before upgrading a sample that already manages infrastructure.
 
+The committed lockfiles include provider checksums for Windows x64, macOS on Intel and Apple Silicon, and Linux on x64 and ARM64 (including Linux CI runners and devcontainers). After intentionally updating provider versions, refresh the checksums from the sample directory and commit the updated lockfile:
+
+```shell
+terraform providers lock -platform=windows_amd64 -platform=darwin_amd64 -platform=darwin_arm64 -platform=linux_amd64 -platform=linux_arm64
+```
+
 ## Local installation
 
 You can install the CLI locally on your machine as described in the installation instructions [here](https://learn.hashicorp.com/tutorials/terraform/install-cli). After that you can clone this repository and execute the samples locally.

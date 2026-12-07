@@ -5,6 +5,10 @@ provider "registry.terraform.io/cloudfoundry/cloudfoundry" {
   version     = "1.19.0"
   constraints = "~> 1.19.0"
   hashes = [
+    "h1:FJkrI0Yvo1v+RoxDBzPd49ghXYsIbR78xYV16Z5UgRs=",
+    "h1:G+/7P9LasmAG0fGXfJDf4NnLVDsuGEwi3UH1ItfcQSQ=",
+    "h1:hTf2aytPRWfJTbfMfq9thqOTIs4BKL0+VQa67khbD3Y=",
+    "h1:kNSFVVI0TtUtMX4cs/N5CTNopnCTOuZpJcwjGDmz+Dw=",
     "h1:nWvVP6g9WgYyOp5PntOWPrlXvteBJNknsNr5q63LJlc=",
     "zh:0efd9d8d011635b841b5545928e595ea3837fe7d1be96a8f69f9b257a799e363",
     "zh:1524170596d051145c307c4420eb3ce6365a7afea90e03477ff528e4e276bdd5",
@@ -27,7 +31,11 @@ provider "registry.terraform.io/sap/btp" {
   version     = "1.5.0"
   constraints = "~> 1.5.0"
   hashes = [
+    "h1:I2qfRKrs40RzD0OWv5sCx6L/Tw+PzYOaXATg8OHswUw=",
+    "h1:I403i+S6GO7hpy4MynIebHV0S+VcF1F3Z0v1swIjd0c=",
     "h1:Niglrq79siei1NsupDGjHzyQ+EecmHDagemv+vcRiuY=",
+    "h1:QZ31D3qhwzHA0PcF5PK1Zov5dw1B3VjC/MEiQHiq8Fc=",
+    "h1:d+1NpRhF3ci39H5I50vHjxCQjTDG566E3sGqDBw42Ks=",
     "zh:10ba546e87236a412a7b7d984c9caf10f0476cd8a537ca179e15b87ecadb7075",
     "zh:15a448d3d1b9f32c165c1e35267cf8e67ea8841bf6fd6ee5edb5c36fc1a10bfd",
     "zh:27e01678d6180deb3361eed66cb1b052a5224a26287c47c5397974084e54d8b1",
