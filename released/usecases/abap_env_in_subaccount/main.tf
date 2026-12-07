@@ -66,17 +66,18 @@ resource "time_sleep" "wait_a_few_seconds" {
 ###
 # Creation of service instance for ABAP
 ###
-data "cloudfoundry_service" "abap_service_plans" {
-  name       = "abap"
-  depends_on = [time_sleep.wait_a_few_seconds]
+data "cloudfoundry_service_plans" "abap_service_plans" {
+  service_offering_name = "abap"
+  depends_on            = [time_sleep.wait_a_few_seconds]
 }
 
 
 resource "cloudfoundry_service_instance" "abap_si" {
+  type         = "managed"
   name         = local.abap_service_instance_name
   space        = data.cloudfoundry_space.cf_space_data.id
-  service_plan = data.cloudfoundry_service.abap_service_plans.service_plans[var.abap_si_plan]
-  json_params = jsonencode({
+  service_plan = one([for plan in data.cloudfoundry_service_plans.abap_service_plans.service_plans : plan.id if plan.name == var.abap_si_plan])
+  parameters = jsonencode({
     admin_email              = "${var.abap_admin_email}"
     is_development_allowed   = "${var.abap_is_development_allowed}"
     sapsystemname            = "${var.abap_sid}"
@@ -85,7 +86,7 @@ resource "cloudfoundry_service_instance" "abap_si" {
     size_of_persistence_disk = "auto"
     login_attribute          = "email"
   })
-  timeouts {
+  timeouts = {
     create = "2h"
     delete = "2h"
     update = "2h"
@@ -96,7 +97,8 @@ resource "cloudfoundry_service_instance" "abap_si" {
 ###
 # Creation of service key for ABAP Development Tools (ADT)
 ###
-resource "cloudfoundry_service_key" "abap_adtkey" {
+resource "cloudfoundry_service_credential_binding" "abap_adtkey" {
+  type             = "key"
   name             = "${var.abap_sid}_adtkey"
   service_instance = cloudfoundry_service_instance.abap_si.id
 }
@@ -105,10 +107,11 @@ resource "cloudfoundry_service_key" "abap_adtkey" {
 ###
 # Creation of service key for COMM Arrangement
 ###
-resource "cloudfoundry_service_key" "abap_ipskey" {
+resource "cloudfoundry_service_credential_binding" "abap_ipskey" {
+  type             = "key"
   name             = "${var.abap_sid}_ipskey"
   service_instance = cloudfoundry_service_instance.abap_si.id
-  params_json = jsonencode({
+  parameters = jsonencode({
     scenario_id = "SAP_COM_0193"
     type        = "basic"
   })

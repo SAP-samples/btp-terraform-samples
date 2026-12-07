@@ -21,8 +21,8 @@ resource "cloudfoundry_space" "dev" {
 # Setup abap-trial (ABAP environment)
 # ------------------------------------------------------------------------------------------------------
 #
-data "cloudfoundry_service" "abap_service_plans" {
-  name = "abap-trial"
+data "cloudfoundry_service_plans" "abap_service_plans" {
+  service_offering_name = "abap-trial"
 }
 
 # Instance creation
@@ -30,7 +30,7 @@ resource "cloudfoundry_service_instance" "abap_trial" {
   depends_on   = [cloudfoundry_space_role.space_managers, cloudfoundry_space_role.space_developers]
   name         = "abap-trial"
   space        = local.space_id
-  service_plan = data.cloudfoundry_service.abap_service_plans.service_plans["shared"]
+  service_plan = one([for plan in data.cloudfoundry_service_plans.abap_service_plans.service_plans : plan.id if plan.name == "shared"])
   type         = "managed"
   parameters = jsonencode({
     email = "${var.abap_admin_email}"

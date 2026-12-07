@@ -6,7 +6,7 @@ terraform {
     }
     cloudfoundry = {
       source  = "cloudfoundry/cloudfoundry"
-      version = "~> 1.3.0"
+      version = "~> 1.19.0"
     }
   }
 }

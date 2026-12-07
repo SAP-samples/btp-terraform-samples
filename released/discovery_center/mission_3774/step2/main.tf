@@ -57,15 +57,15 @@ resource "cloudfoundry_space_role" "space_developers" {
 # ------------------------------------------------------------------------------------------------------
 # Create service instance for taskcenter (one-inbox-service)
 # ------------------------------------------------------------------------------------------------------
-data "cloudfoundry_service" "srvc_taskcenter" {
-  name = "one-inbox-service"
+data "cloudfoundry_service_plans" "srvc_taskcenter" {
+  service_offering_name = "one-inbox-service"
 }
 
 resource "cloudfoundry_service_instance" "si_taskcenter" {
   name         = "sap-taskcenter"
   type         = "managed"
   space        = cloudfoundry_space.space.id
-  service_plan = data.cloudfoundry_service.srvc_taskcenter.service_plans["standard"]
+  service_plan = one([for plan in data.cloudfoundry_service_plans.srvc_taskcenter.service_plans : plan.id if plan.name == "standard"])
   parameters = jsonencode({
     "authorities" : [],
     "defaultCollectionQueryFilter" : "own"

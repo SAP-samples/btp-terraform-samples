@@ -4,8 +4,8 @@
 terraform {
   required_providers {
     cloudfoundry = {
-      source  = "SAP/cloudfoundry"
-      version = "1.0.0-rc1"
+      source  = "cloudfoundry/cloudfoundry"
+      version = "~> 1.19.0"
     }
   }
 }
@@ -13,8 +13,8 @@ terraform {
 # ------------------------------------------------------------------------------------------------------
 # Fetch the technical ID of the service plan
 # ------------------------------------------------------------------------------------------------------
-data "cloudfoundry_service" "service" {
-  name = var.service_name
+data "cloudfoundry_service_plans" "service" {
+  service_offering_name = var.service_name
 }
 
 
@@ -24,7 +24,7 @@ data "cloudfoundry_service" "service" {
 resource "cloudfoundry_service_instance" "service" {
   name         = var.service_name
   space        = var.cf_space_id
-  service_plan = data.cloudfoundry_service.service.service_plans["${var.plan_name}"]
+  service_plan = one([for plan in data.cloudfoundry_service_plans.service.service_plans : plan.id if plan.name == var.plan_name])
   type         = var.type
   parameters   = var.parameters
 }

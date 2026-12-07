@@ -1,6 +1,6 @@
 # SAP BTP subaccount setup module
 
-This modules simplifies the creation and management of subaccounts with the SAP BTP Terraform provider and the Cloud Foundry community provider. The modules hides the technical details of both of the providers and provides a simple interface to create and manage subaccounts. It comes with the following features:
+This modules simplifies the creation and management of subaccounts with the SAP BTP Terraform provider and the Cloud Foundry provider. The modules hides the technical details of both of the providers and provides a simple interface to create and manage subaccounts. It comes with the following features:
 
 - Creation and labelling of subaccounts
 - entitlement of services
@@ -95,4 +95,4 @@ Further samples can be found in the `examples` folder and serve as basis for you
 | Name                                                                                                                   | Version     |
 | ---------------------------------------------------------------------------------------------------------------------- | ----------- |
 | [Terraform provider for SAP BTP](https://registry.terraform.io/providers/SAP/btp/latest)                               | 0.4.0-beta1 |
-| [Cloud Foundry community provider](https://registry.terraform.io/providers/cloudfoundry-community/cloudfoundry/latest) | ~>0.53.0    |
+| [Cloud Foundry provider](https://registry.terraform.io/providers/cloudfoundry/cloudfoundry/latest) | ~> 1.19.0  |

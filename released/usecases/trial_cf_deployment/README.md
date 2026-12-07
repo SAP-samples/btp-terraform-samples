@@ -12,6 +12,12 @@ The setup comprises the following resources:
 - Creation of XSUAA service instance
 - Deployment of "Hello World" application
 
+## Security and production use
+
+This deployment demo intentionally serves a public, static "Hello World" page with no sensitive data or backend. The application router sets `authenticationMethod` to `none` in [xs-app.json](assets/helloterraformapp/xs-app.json), so visitors can access the page without signing in.
+
+The sample provisions and binds an XSUAA service with scopes and role templates, but these declarations alone do not enforce access control. Before extending this demo with protected content or operations, configure XSUAA authentication and appropriate authorization for the relevant routes and any backend, and verify that unauthenticated or unauthorized requests are rejected.
+
 ## Pre-requisite for the setup
 
 - You must have an SAP BTP trial account with a subaccount created named trial.
