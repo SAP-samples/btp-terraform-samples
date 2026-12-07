@@ -82,6 +82,16 @@ test('deduplicates directories and recognizes JSON configuration and lockfile-on
   assert.equal(f.calls.length, 2);
 });
 
+test('preserves committed provider selections and checksums during initialization', async (t) => {
+  const f = await fixture(t, [{ filename: 'example/.terraform.lock.hcl' }]);
+  await f.write('example/main.tf');
+  await f.write('example/.terraform.lock.hcl');
+  await validate(f.dependencies);
+  assert.deepEqual(f.calls[0].args.slice(1), [
+    'init', '-backend=false', '-input=false', '-lockfile=readonly',
+  ]);
+});
+
 test('renames check both directories and deletions check remaining configuration', async (t) => {
   const f = await fixture(t, [
     { filename: 'new/main.tf', previous_filename: 'old/main.tf' },

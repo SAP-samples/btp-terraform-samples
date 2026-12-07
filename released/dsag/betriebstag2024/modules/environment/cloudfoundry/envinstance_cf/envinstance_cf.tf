@@ -7,7 +7,8 @@ terraform {
       source = "sap/btp"
     }
     cloudfoundry = {
-      source = "cloudfoundry/cloudfoundry"
+      source  = "cloudfoundry/cloudfoundry"
+      version = "~> 1.19.0"
     }
   }
 }

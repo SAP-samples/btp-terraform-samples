@@ -4,8 +4,8 @@
 terraform {
   required_providers {
     cloudfoundry = {
-      source  = "cloudfoundry-community/cloudfoundry"
-      version = "~>0.53.1"
+      source  = "cloudfoundry/cloudfoundry"
+      version = "~> 1.19.0"
     }
   }
 }
@@ -13,8 +13,8 @@ terraform {
 # ------------------------------------------------------------------------------------------------------
 # Fetch the technical ID of the service plan
 # ------------------------------------------------------------------------------------------------------
-data "cloudfoundry_service" "service" {
-  name = var.service_name
+data "cloudfoundry_service_plans" "service" {
+  service_offering_name = var.service_name
 }
 
 
@@ -22,8 +22,9 @@ data "cloudfoundry_service" "service" {
 # Create the service instance
 # ------------------------------------------------------------------------------------------------------
 resource "cloudfoundry_service_instance" "service" {
+  type         = "managed"
   name         = var.service_name
   space        = var.cf_space_id
-  service_plan = data.cloudfoundry_service.service.service_plans["${var.plan_name}"]
-  json_params  = var.parameters
+  service_plan = one([for plan in data.cloudfoundry_service_plans.service.service_plans : plan.id if plan.name == var.plan_name])
+  parameters   = var.parameters
 }

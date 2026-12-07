@@ -1,0 +1,67 @@
+# This file is maintained automatically by "terraform init".
+# Manual edits may be lost in future updates.
+
+provider "registry.terraform.io/cloudfoundry/cloudfoundry" {
+  version     = "1.19.0"
+  constraints = "~> 1.19.0"
+  hashes = [
+    "h1:nWvVP6g9WgYyOp5PntOWPrlXvteBJNknsNr5q63LJlc=",
+    "zh:0efd9d8d011635b841b5545928e595ea3837fe7d1be96a8f69f9b257a799e363",
+    "zh:1524170596d051145c307c4420eb3ce6365a7afea90e03477ff528e4e276bdd5",
+    "zh:1794a400e471114c32bbef1dfd58dc333c09fea5e9ea8fcbb252c7031802236b",
+    "zh:19831df33ded06a5a7125f466945ac43905cd16f3942d689d6457982123cdb56",
+    "zh:1f9150e560eabd71dcc5e09158c6ab8904f3d0ea4e8d36272b3013e7f015e055",
+    "zh:6cfa85937d580a8fa40e22cd7b50b446bbc7bf63bec67db0feaa779fe721e6fc",
+    "zh:890df766e9b839623b1f0437355032a3c006226a6c200cd911e15ee1a9014e9f",
+    "zh:9318f01e3c589b117103763ab9f5ab3c1c184ef359b44a11bb4a61014145f2de",
+    "zh:c7318c8bf91c69c3efccbba7f087a21c7193a676349d091ae8daf999ddb8ae39",
+    "zh:d6f4e0cdd004087c71262b9396e23a142b4179d1a584d5dced9b49aa694fa341",
+    "zh:e230aaed23adeaaa81862416498f1c36dcc7f94ba4a3cceb8331d5c961b1d94c",
+    "zh:e669fcb104738b1ff8eeca604f08d91e02d9e2fa69020367b7d83b78a567357d",
+    "zh:ecc6cd8e0431d14a7110ccb67570109e21a1d4de471e831c2db2e54c1b64268a",
+    "zh:efe0d01423a177cec7a8b7014b164ff459822ed3c13fd91b45dce03886c5ef86",
+  ]
+}
+
+provider "registry.terraform.io/hashicorp/null" {
+  version = "3.3.2"
+  hashes = [
+    "h1:/Wbz7DHFO92KAqyDBMxGA8nwOJYECM8iLGhR7+wVWhQ=",
+    "zh:10ec43b8b7b18d5639238c7fb9e111f6a4b038523dd66c7a426bf27b25fa4c08",
+    "zh:60beb9cc2ad5b871c710860cee75b42850cc6acd43db0d77cb5e00fda7288b55",
+    "zh:62538582d0a4a2f10ad8a8d9a6c3cd3f05af6c6d91c6641ffc78d4f0e8e69b27",
+    "zh:64a8f9ce7852d9efc5b464c12306c946366d59f5e2757def97969c9fd64bd1d6",
+    "zh:78d5eefdd9e494defcb3c68d282b8f96630502cac21d1ea161f53cfe9bb483b3",
+    "zh:92a374fb736a52f465283326d0a5bf4f495132eb99be209dfb4c75ec803fe8db",
+    "zh:98da9c42785d27a50f0604758bcb61a30f6278b9f2acd92bb3b2046e0e71916c",
+    "zh:b0f7896fae554729cdf4a24ac06359a050cff5817e6cd8597cba8a4ae01a7409",
+    "zh:bc8179ee35d67c72fb03012e7023b9f9816f033a7ec4109c001dd6d29752e812",
+    "zh:d23a598f713bfb6098bc003571d7de90b5a33b78f9be240488252fe5f3c2a60d",
+    "zh:d2855b922ea345dbd89ea287e4c6c4757e38bc0aaffeb2b79aa0b8004f9c53ff",
+    "zh:d3a60422bc6a2f9244d076c5222c07060c826ef91bdbaf4634cb752b86057473",
+    "zh:faa01928c25d2a6ecd9c7eb8b88134cb08de55a6b11ca6c703ac0092845344ba",
+  ]
+}
+
+provider "registry.terraform.io/sap/btp" {
+  version     = "1.5.0"
+  constraints = "~> 1.5.0"
+  hashes = [
+    "h1:Niglrq79siei1NsupDGjHzyQ+EecmHDagemv+vcRiuY=",
+    "zh:10ba546e87236a412a7b7d984c9caf10f0476cd8a537ca179e15b87ecadb7075",
+    "zh:15a448d3d1b9f32c165c1e35267cf8e67ea8841bf6fd6ee5edb5c36fc1a10bfd",
+    "zh:27e01678d6180deb3361eed66cb1b052a5224a26287c47c5397974084e54d8b1",
+    "zh:36b484f61d8174fc25d22933ede1c84517d8c4a2c543d5ba4126e01484e10695",
+    "zh:45151bdc1986b26054da9927403a6a6bcaa7d2ac4853c440df167e2a94176e26",
+    "zh:520c692ffce9f8dc0937ec7ef36d432a2039dbcc8a87de2bc4e279678864f7fd",
+    "zh:736d1e968b62388a94eb5f21467730e5b4ba212f6461cca9954d1ed1be0dcbf5",
+    "zh:88a88922e5df39b65dd5e8055997ac73ae291da371164ce819e128366b7ef7f9",
+    "zh:8ec0d2f74f08299374e1408eb5696d5c1195963bb52812f877e60b79a83cf3f4",
+    "zh:8f40bc3dfedcdf4243078b4166b9c5b1e95dc731b42a29a057e175c7a1af35f5",
+    "zh:9382e8a533211a1743de49df0bef95b35f9b2b4a7f545822c1b16150a44f70c7",
+    "zh:bc99eaa2957423e0275ff32c30b90cd874efb1bfe3bcab310d33300b86cc6a7c",
+    "zh:bf4b8565065c6020f677dccdf8669b5d0c81a6a8ce1911bcc080328fdec0e3bf",
+    "zh:ee8d1a23b86fb574335fbc41469a993b2c66425f29ba661a82120776c5ac22d0",
+    "zh:f6057496ac45093be445ed8423dc9dfcdbb21e5cc6d6348dbe3a8d5641882f3f",
+  ]
+}

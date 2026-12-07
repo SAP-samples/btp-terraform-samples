@@ -71,7 +71,7 @@ As we are using an additional provider we must make Terraform aware of this in t
 ```terraform
 cloudfoundry = {
       source  = "cloudfoundry/cloudfoundry"
-      version = "1.1.0"
+      version = "~> 1.19.0"
     }
 ```
 

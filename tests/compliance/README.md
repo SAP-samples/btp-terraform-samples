@@ -13,3 +13,9 @@ python scan_tf.py /workspaces/btp-terraform-samples/released/discovery_center/mi
 ````
 
 As a result the script will tell you if there are some deviations from the naming conventions.
+
+Cloud Foundry configurations must declare `cloudfoundry/cloudfoundry` with `~> 1.19.0`. Run the provider rule regression tests from the repository root:
+
+```sh
+python3 -m unittest discover -s tests/compliance -p 'test_*.py'
+```

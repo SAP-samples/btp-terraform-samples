@@ -8,8 +8,8 @@ terraform {
       version = "~> 1.5.0"
     }
     cloudfoundry = {
-      source  = "cloudfoundry-community/cloudfoundry"
-      version = "0.53.1"
+      source  = "cloudfoundry/cloudfoundry"
+      version = "~> 1.19.0"
     }
   }
 }
@@ -53,9 +53,23 @@ resource "btp_subaccount_environment_instance" "cf" {
 # ------------------------------------------------------------------------------------------------------
 # Create the Cloud Foundry org users
 # ------------------------------------------------------------------------------------------------------
-resource "cloudfoundry_org_users" "org_users" {
-  org              = btp_subaccount_environment_instance.cf.platform_id
-  managers         = var.cf_org_managers
-  billing_managers = var.cf_org_billing_managers
-  auditors         = var.cf_org_auditors
+resource "cloudfoundry_org_role" "manager" {
+  for_each = toset(var.cf_org_managers)
+  username = each.value
+  type     = "organization_manager"
+  org      = btp_subaccount_environment_instance.cf.platform_id
+}
+
+resource "cloudfoundry_org_role" "billing_manager" {
+  for_each = toset(var.cf_org_billing_managers)
+  username = each.value
+  type     = "organization_billing_manager"
+  org      = btp_subaccount_environment_instance.cf.platform_id
+}
+
+resource "cloudfoundry_org_role" "auditor" {
+  for_each = toset(var.cf_org_auditors)
+  username = each.value
+  type     = "organization_auditor"
+  org      = btp_subaccount_environment_instance.cf.platform_id
 }

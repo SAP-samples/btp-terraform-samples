@@ -91,9 +91,9 @@ locals {
 # Setup analytics-planning-osb (SAP Analytics Cloud), sac
 # ------------------------------------------------------------------------------------------------------
 #
-data "cloudfoundry_service" "sac_service_plans" {
-  count = var.enable_service_setup__sac ? 1 : 0
-  name  = local.service_name__sac
+data "cloudfoundry_service_plans" "sac_service_plans" {
+  count                 = var.enable_service_setup__sac ? 1 : 0
+  service_offering_name = local.service_name__sac
 }
 
 # Create cf service instance
@@ -101,7 +101,7 @@ resource "cloudfoundry_service_instance" "sac_si" {
   count        = var.enable_service_setup__sac ? 1 : 0
   name         = "sac-cf-instance"
   space        = cloudfoundry_space.space_name.id
-  service_plan = data.cloudfoundry_service.sac_service_plans[0].service_plans[var.service_plan__sac]
+  service_plan = one([for plan in data.cloudfoundry_service_plans.sac_service_plans[0].service_plans : plan.id if plan.name == var.service_plan__sac])
   type         = "managed"
   parameters = jsonencode({
     "email" : "${var.sac_admin_email}",

@@ -70,12 +70,12 @@ class TF_Provider(ProviderDefinition):
         if tf_definitions["required_providers"][provider]:
 
             # ... and if there is a source defined
-            if tf_definitions["required_providers"][provider]["source"]:
+            if tf_definitions["required_providers"][provider].get("source"):
 
                 # ... and if the source is not the required source for the provider
                 source = tf_definitions["required_providers"][provider]["source"]
                 # check if the source is not the required source
-                if (provider == "btp" and source.lower() not in PROVIDER_BTP_REQUIRED_SOURCE.lower()) or (provider == "cloudfoundry" and source.lower() not in PROVIDER_CLOUDFOUNDRY_REQUIRED_SOURCE.lower()):
+                if (provider == "btp" and source.lower() != PROVIDER_BTP_REQUIRED_SOURCE.lower()) or (provider == "cloudfoundry" and source.lower() != PROVIDER_CLOUDFOUNDRY_REQUIRED_SOURCE.lower()):
                     # ... then create a finding that the source is not the required source
                     finding = Finding(provider=provider,
                                       folder=self.folder,
@@ -105,6 +105,10 @@ class TF_Provider(ProviderDefinition):
                                       type="provider version not correct",
                                       severity="error")
                     self.findings.append(finding)
+            elif provider == "cloudfoundry":
+                self.findings.append(Finding(
+                    provider=provider, folder=self.folder, asset="version",
+                    type="provider version not defined", severity="error"))
 
 
 def determine_variables_and_resources(folder, provider):

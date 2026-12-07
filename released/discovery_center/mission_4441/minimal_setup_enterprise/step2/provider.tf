@@ -2,7 +2,7 @@ terraform {
   required_providers {
     cloudfoundry = {
       source  = "cloudfoundry/cloudfoundry"
-      version = "1.9.0"
+      version = "~> 1.19.0"
     }
     btp = {
       source  = "SAP/btp"

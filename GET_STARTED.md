@@ -3,6 +3,8 @@
 
 To execute the samples in this repository, you need to have the Terraform CLI. You have three options to get up and running that are described in the following sections.
 
+Cloud Foundry samples use `cloudfoundry/cloudfoundry` with the `~> 1.19.0` constraint. Keep the sample's `.terraform.lock.hcl` when copying it: the lockfile records the selected provider versions and package checksums. Use `terraform init -lockfile=readonly` for a normal run. See the [Cloud Foundry migration guide](CLOUDFOUNDRY_MIGRATION.md) before upgrading a sample that already manages infrastructure.
+
 ## Local installation
 
 You can install the CLI locally on your machine as described in the installation instructions [here](https://learn.hashicorp.com/tutorials/terraform/install-cli). After that you can clone this repository and execute the samples locally.

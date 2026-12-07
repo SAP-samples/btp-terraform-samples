@@ -101,7 +101,11 @@ module.exports = async ({ github, context, core, exec }) => {
   for (const directory of [...directories].sort()) {
     core.info(`Validating Terraform in ${JSON.stringify(path.relative(workspace, directory))}`);
     const args = [`-chdir=${directory}`];
-    if (await exec.exec('terraform', [...args, 'init', '-backend=false', '-input=false'], options) !== 0) {
+    const initArgs = [...args, 'init', '-backend=false', '-input=false'];
+    if ((await fs.readdir(directory)).includes('.terraform.lock.hcl')) {
+      initArgs.push('-lockfile=readonly');
+    }
+    if (await exec.exec('terraform', initArgs, options) !== 0) {
       failed = true;
       continue;
     }
