@@ -30,17 +30,26 @@ jobs:
         uses: tj-actions/changed-files@9426d40962ed5378910ee2e21d5f8c6fcbf2dd96 # v47.0.6
         with:
           dir_names: "true"
+          json: "true"
+          escape_json: "false"
+          # JSON is passed through the environment and parsed without a shell.
+          safe_output: "false"
 
       - name: Validate Terraform format
         if: steps.changed-files.outputs.any_changed == 'true'
         env:
           ALL_CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
-        shell: bash
+        shell: python3 {0}
         run: |
-          EXIT_CODE=0
-          for file in ${ALL_CHANGED_FILES}; do
-            echo "Checking format of $file with terraform fmt"
-            terraform fmt -check -recursive "$file" || EXIT_CODE=$?
-            echo "Result is $EXIT_CODE"
-          done
-          exit $EXIT_CODE
+          import json
+          import os
+          import subprocess
+          import sys
+
+          exit_code = 0
+          for directory in json.loads(os.environ["ALL_CHANGED_FILES"]):
+              print(f"Checking Terraform format in {directory!r}", flush=True)
+              # Prefix paths so leading hyphens cannot become Terraform options.
+              result = subprocess.run(["terraform", "fmt", "-check", "-recursive", f"./{directory}"])
+              exit_code = result.returncode or exit_code
+          sys.exit(exit_code)
