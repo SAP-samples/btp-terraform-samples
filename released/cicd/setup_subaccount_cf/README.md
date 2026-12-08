@@ -11,7 +11,7 @@ The Terraform script documented here automates the setup of an SAP BTP subaccoun
 3. Creates the neccessary subscription to applications: SAP Business Application Studio (BAS), SAP Build Work Zone, standard edition, etc.
 4. Assigns users the neccessary roles required to access the applications, such as SAP Business Application Studio.
 5. Adds additional users to the subaccount.
-### [Entitlements ](https://github.tools.sap/refapps/incidents-mgmt/blob/main/documentation/administrate/Prepare-BTP/Configure-BTP-CF.md)
+### Entitlements
 
 | Service     |      Plan      |  Quota required |
 | ------------- | :-----------: | ----: |
@@ -38,7 +38,7 @@ To deploy the resources you must:
 4. Create a file named `terraform.tfvars` and copy `samples.tfvars` content to `terraform.tfvars`. Update the variables and service plans to meet your requirements, and replace the example identity provider in `main.tf` as described above.
 Follow these steps to use the script:
 5. Set `BTP_USERNAME`,`BTP_PASSWORD`,`CF_USER` and `CF_PASSWORD` as ENV variables.
-   
+
 Windows PowerShell:
 ```Powershell
   $env:BTP_USERNAME="<your email address>"
@@ -80,7 +80,7 @@ Linux, macOS:
     ```
 
     Confirm the resource destruction by typing "yes."
-   
+
 11. **Optional**: You can remove the Terraform state file (`terraform.tfstate`) manually if needed.
 
 Please exercise caution when using this script, especially in production environments, and ensure you understand the resources that will be created or modified.
