@@ -179,7 +179,7 @@ resource "btp_subaccount_service_instance" "hana_cloud" {
   subaccount_id  = data.btp_subaccount.dc_mission.id
   serviceplan_id = data.btp_subaccount_service_plan.hana_cloud.id
   name           = "my-hana-cloud-instance"
-  depends_on = [btp_subaccount_entitlement.hana_cloud]
+  depends_on     = [btp_subaccount_entitlement.hana_cloud]
   # Redact password in CLI output; state still contains it — use an encrypted remote backend.
   parameters = sensitive(jsonencode(
     {
@@ -203,6 +203,7 @@ resource "btp_subaccount_service_instance" "hana_cloud" {
         // "0.0.0.0/0" exposes the HANA endpoint to the entire internet — do not use in production
         "whitelistIPs" : ["0.0.0.0/0"]
       }
+    }
   ))
 
   timeouts = {
