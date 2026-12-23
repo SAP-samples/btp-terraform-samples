@@ -80,7 +80,7 @@ resource "btp_subaccount_service_instance" "hana_cloud" {
         // "0.0.0.0/0" exposes the HANA endpoint to the entire internet — do not use in production
         "whitelistIPs" : ["0.0.0.0/0"]
       }
-  })
+  ))
 
   timeouts = {
     create = "45m"
