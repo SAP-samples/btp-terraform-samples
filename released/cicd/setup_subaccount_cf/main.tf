@@ -22,7 +22,7 @@ data "btp_whoami" "me" {}
 ###############################################################################################
 resource "btp_subaccount_trust_configuration" "ias" {
   subaccount_id     = btp_subaccount.project.id
-  identity_provider = "terraformeds.accounts.ondemand.com"
+  identity_provider = var.custom_idp
 }
 ######################################################################
 # Add entitlement for BAS, Subscribe BAS and add roles

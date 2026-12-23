@@ -117,7 +117,8 @@ data "cloudfoundry_service_plans" "it_api" {
 }
 
 resource "cloudfoundry_service_instance" "it_api" {
-  # Broad trial permissions; restrict the role to the required API operations before reuse.
+  # Restrict this role to only the operations your use case requires before production use.
+  # "AccessAllAccessPoliciesArtifacts" grants broad access — use a narrower role in production.
   name         = "api-oauthclient"
   type         = "managed"
   space        = var.space_id
