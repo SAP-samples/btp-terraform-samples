@@ -1,4 +1,11 @@
 {
   "welcomeFile": "index.html",
-  "authenticationMethod": "none"
+  "authenticationMethod": "route",
+  "routes": [
+    {
+      "source": "^/(.*)$",
+      "target": "$1",
+      "authenticationType": "xsuaa"
+    }
+  ]
 }

@@ -6,6 +6,11 @@ variable "globalaccount" {
   type        = string
   description = "The globalaccount subdomain."
 }
+
+variable "custom_idp" {
+  type        = string
+  description = "The identity provider tenant to trust (e.g. '<your-tenant>.accounts.ondemand.com')."
+}
 # subaccount
 variable "subaccount_name" {
   type        = string

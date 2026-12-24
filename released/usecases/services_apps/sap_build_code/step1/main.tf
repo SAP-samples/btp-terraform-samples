@@ -107,8 +107,8 @@ resource "btp_subaccount_service_instance" "destination" {
   serviceplan_id = data.btp_subaccount_service_plan.destination.id
   name           = "destination"
   depends_on     = [btp_subaccount_service_binding.cicd_service, data.btp_subaccount_service_plan.destination]
-  # Sensitive values still persist in state; see README.md for credential and state protection.
-  parameters = jsonencode({
+  # Redact credentials in CLI output; state and saved plans still contain them (see README).
+  parameters = sensitive(jsonencode({
     HTML5Runtime_enabled = true
     init_data = {
       subaccount = {
@@ -131,7 +131,7 @@ resource "btp_subaccount_service_instance" "destination" {
         ]
       }
     }
-  })
+  }))
 }
 
 # ------------------------------------------------------------------------------------------------------

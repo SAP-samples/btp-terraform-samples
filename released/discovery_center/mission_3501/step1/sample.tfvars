@@ -14,9 +14,9 @@ cf_space_managers   = ["john.doe@sap.com"]
 cf_org_admins       = ["john.doe@sap.com"]
 cf_org_users        = ["john.doe@sap.com"]
 
-// Use a secure password for real deployments - This is just a sample
-// Alternative use the parameter "generateSystemPassword" as an alternative
-hana_system_password = "Abc12345"
+// Replace with a strong password before deploying (min 8 chars, upper, lower, digit required)
+// Alternative: use "generateSystemPassword": true in the HANA Cloud parameters
+hana_system_password = "<your-secure-hana-password>"
 hana_cloud_admins    = ["john.doe@sap.com"]
 
 event_mesh_admins     = ["john.doe@sap.com"]

@@ -137,7 +137,8 @@ resource "btp_subaccount_service_instance" "hana_cloud" {
   serviceplan_id = data.btp_subaccount_service_plan.hana_cloud.id
   name           = "my-hana-cloud-instance"
   depends_on     = [btp_subaccount_entitlement.hana_cloud]
-  parameters = jsonencode(
+  # Redact password in CLI output; state still contains it — use an encrypted remote backend.
+  parameters = sensitive(jsonencode(
     {
       "data" : {
         "memory" : 32,
@@ -155,11 +156,12 @@ resource "btp_subaccount_service_instance" "hana_cloud" {
         "slaLevel" : "standard",
         "storage" : 120,
         "vcpu" : 2,
-        // This is just a sample IP whitelist for demonstration purposes
-        // Adjust this to your specific IP whitelist requirements
+        // Restrict to your specific IP ranges before deploying (e.g. ["203.0.113.0/24"])
+        // "0.0.0.0/0" exposes the HANA endpoint to the entire internet — do not use in production
         "whitelistIPs" : ["0.0.0.0/0"]
       }
-  })
+    }
+  ))
 
   timeouts = {
     create = "45m"
